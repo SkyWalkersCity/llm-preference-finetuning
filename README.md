@@ -1,8 +1,10 @@
 # LoRA Fine-Tuning of Decoder LLMs for Human-Preference Prediction
 
+# 👉 [For the results of the fine-tuned models, see arena-distill](https://github.com/SkyWalkersCity/arena-distill)
+
 An end-to-end, tested pipeline that fine-tunes a decoder-only LLM with **LoRA** to predict which of two chatbot responses a human prefers. It is built on the **[LMSYS - Chatbot Arena Human Preference Predictions](https://www.kaggle.com/competitions/lmsys-chatbot-arena)** Kaggle competition (scored by multi-class log loss) and uses the public [55k-battle training set](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k) (Apache-2.0).
 
-> **Status.** Data pipeline, training, evaluation, inference, baselines and tests are complete and tested. The non-LLM baselines below were measured on the real data. The fine-tuned model's numbers are added to the results table only after the GPU run is finished (see [Results](#results)); nothing in this README is estimated or copied from other solutions.
+> **Status.** Data pipeline, training, evaluation, inference, baselines and tests are complete and tested. The non-LLM baselines below were measured on the real data. The GPU fine-tuning results were produced in the follow-up project [arena-distill](https://github.com/SkyWalkersCity/arena-distill) and are reported there; nothing in this README is estimated or copied from other solutions.
 
 ## The task
 
@@ -33,7 +35,7 @@ Validation split: 5,693 battles (10%, grouped by prompt, seed 42). Metric: 3-cla
 | Class prior (constant) | 1.0973 | 0.349 | measured |
 | Length/style features + logistic regression | 1.0538 | 0.455 | measured; 10 hand-crafted response features, A/B-symmetrised |
 | Length/style features + gradient-boosted trees | 1.0386 | 0.464 | measured |
-| **LoRA fine-tuned LLM (this repo)** | **pending** | **pending** | filled in after the Kaggle GPU run; `outputs/<run>/metrics.json` records the exact configuration |
+| **LoRA fine-tuned LLM** | see [arena-distill](https://github.com/SkyWalkersCity/arena-distill) | see [arena-distill](https://github.com/SkyWalkersCity/arena-distill) | fine-tuned on a Kaggle T4 in the follow-up project; not rerun in this repo |
 
 The baselines show how much signal sits in simple length and formatting cues (human voters favour longer, structured answers), so the fine-tuned model should be judged against 1.0386, not only against the constant prior.
 
